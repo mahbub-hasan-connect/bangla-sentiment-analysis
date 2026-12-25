@@ -1,6 +1,10 @@
 # Bangla sentiment classifier
 
-Labels a Bangla comment as positive, negative or neutral. It compares a simple Scikit-learn model with two fine-tuned BanglaBERT models, all scored once on the test set, and has a web app in English and Bangla. The app is not online yet.
+Labels a Bangla comment as positive, negative or neutral. It compares a simple Scikit-learn model with two fine-tuned BanglaBERT models, all scored once on the test set, and has a web app in English and Bangla. 
+
+## Live demo
+
+https://bangla-sentiment-analysis-i5ks.onrender.com/
 
 ## Data
 
