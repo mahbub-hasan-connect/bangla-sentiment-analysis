@@ -1,0 +1,24 @@
+{
+  "rows before": {
+    "train": 12575,
+    "val": 1567,
+    "test": 1586
+  },
+  "test comments also in train": 438,
+  "validation comments also in train": 443,
+  "test comments also in validation": 70,
+  "train rows dropped, also in validation or test": 902,
+  "validation rows dropped, also in test": 70,
+  "train comments with more than one label": 144,
+  "of those, dropped because labels tied": 126,
+  "rows after": {
+    "train": 9898,
+    "val": 1497,
+    "test": 1586
+  },
+  "train labels after": {
+    "0": 2363,
+    "1": 4180,
+    "2": 3355
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "scored on": "test set, once",
+  "main model (chosen on validation)": "banglabert",
+  "always guess the most common training label": {
+    "accuracy": 0.4124,
+    "macro_f1": 0.1946,
+    "f1_per_label": {
+      "neutral": 0.0,
+      "positive": 0.5839,
+      "negative": 0.0
+    },
+    "confusion_matrix": [
+      [
+        0,
+        361,
+        0
+      ],
+      [
+        0,
+        654,
+        0
+      ],
+      [
+        0,
+        571,
+        0
+      ]
+    ]
+  },
+  "models": {
+    "simple model": {
+      "accuracy": 0.6406,
+      "macro_f1": 0.618,
+      "f1_per_label": {
+        "neutral": 0.4565,
+        "positive": 0.6877,
+        "negative": 0.7098
+      },
+      "confusion_matrix": [
+        [
+          173,
+          95,
+          93
+        ],
+        [
+          134,
+          426,
+          94
+        ],
+        [
+          90,
+          64,
+          417
+        ]
+      ],
+      "macro_f1 95% range": [
+        0.592,
+        0.643
+      ],
+      "main model beats it in this share of re-draws": 1.0,
+      "confidence check": [
+        {
+          "confidence": "0% to 50%",
+          "comments": 602,
+          "right": 0.462
+        },
+        {
+          "confidence": "50% to 60%",
+          "comments": 397,
+          "right": 0.607
+        },
+        {
+          "confidence": "60% to 70%",
+          "comments": 234,
+          "right": 0.765
+        },
+        {
+          "confidence": "70% to 80%",
+          "comments": 169,
+          "right": 0.87
+        },
+        {
+          "confidence": "80% to 90%",
+          "comments": 124,
+          "right": 0.903
+        },
+        {
+          "confidence": "90% to 100%",
+          "comments": 60,
+          "right": 0.983
+        }
+      ]
+    },
+    "banglabert": {
+      "accuracy": 0.7144,
+      "macro_f1": 0.6752,
+      "f1_per_label": {
+        "neutral": 0.466,
+        "positive": 0.7801,
+        "negative": 0.7794
+      },
+      "confusion_matrix": [
+        [
+          154,
+          106,
+          101
+        ],
+        [
+          81,
+          509,
+          64
+        ],
+        [
+          65,
+          36,
+          470
+        ]
+      ],
+      "macro_f1 95% range": [
+        0.65,
+        0.698
+      ],
+      "main model beats it in this share of re-draws": null,
+      "confidence check": [
+        {
+          "confidence": "0% to 50%",
+          "comments": 56,
+          "right": 0.375
+        },
+        {
+          "confidence": "50% to 60%",
+          "comments": 97,
+          "right": 0.423
+        },
+        {
+          "confidence": "60% to 70%",
+          "comments": 95,
+          "right": 0.463
+        },
+        {
+          "confidence": "70% to 80%",
+          "comments": 125,
+          "right": 0.528
+        },
+        {
+          "confidence": "80% to 90%",
+          "comments": 228,
+          "right": 0.632
+        },
+        {
+          "confidence": "90% to 100%",
+          "comments": 985,
+          "right": 0.829
+        }
+      ]
+    },
+    "banglabert_small": {
+      "accuracy": 0.6765,
+      "macro_f1": 0.6521,
+      "f1_per_label": {
+        "neutral": 0.4724,
+        "positive": 0.7637,
+        "negative": 0.7201
+      },
+      "confusion_matrix": [
+        [
+          184,
+          83,
+          94
+        ],
+        [
+          112,
+          480,
+          62
+        ],
+        [
+          122,
+          40,
+          409
+        ]
+      ],
+      "macro_f1 95% range": [
+        0.626,
+        0.676
+      ],
+      "main model beats it in this share of re-draws": 0.966,
+      "confidence check": [
+        {
+          "confidence": "0% to 50%",
+          "comments": 238,
+          "right": 0.45
+        },
+        {
+          "confidence": "50% to 60%",
+          "comments": 296,
+          "right": 0.541
+        },
+        {
+          "confidence": "60% to 70%",
+          "comments": 313,
+          "right": 0.607
+        },
+        {
+          "confidence": "70% to 80%",
+          "comments": 152,
+          "right": 0.638
+        },
+        {
+          "confidence": "80% to 90%",
+          "comments": 378,
+          "right": 0.852
+        },
+        {
+          "confidence": "90% to 100%",
+          "comments": 209,
+          "right": 0.943
+        }
+      ]
+    }
+  },
+  "speed and size": {
+    "simple model": {
+      "milliseconds per comment": 7.59,
+      "size in MB": 5.0,
+      "measured on": "own PC"
+    },
+    "banglabert": {
+      "milliseconds per comment": 52.62,
+      "size in MB": 443.5,
+      "parameters": 110619651,
+      "measured on": "Kaggle CPU, 2 threads"
+    },
+    "banglabert_small": {
+      "milliseconds per comment": 11.9,
+      "size in MB": 56.0,
+      "parameters": 13738755,
+      "measured on": "Kaggle CPU, 2 threads"
+    }
+  }
+}

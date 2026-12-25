@@ -1,0 +1,254 @@
+{
+  "scored on": "validation set (the test set was not used)",
+  "settings": {
+    "epochs": 5,
+    "batch_size": 16,
+    "max_length": 128,
+    "seed": 42,
+    "gpu": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "best models": {
+    "banglabert": {
+      "learning_rate": 2e-05,
+      "epoch": 3,
+      "parameters": 110619651,
+      "accuracy": 0.7341,
+      "macro_f1": 0.6997,
+      "f1_per_label": {
+        "neutral": 0.5078,
+        "positive": 0.7879,
+        "negative": 0.8035
+      },
+      "confusion_matrix": [
+        [
+          162,
+          101,
+          77
+        ],
+        [
+          74,
+          481,
+          46
+        ],
+        [
+          62,
+          38,
+          456
+        ]
+      ]
+    },
+    "banglabert_small": {
+      "learning_rate": 0.0001,
+      "epoch": 2,
+      "parameters": 13738755,
+      "accuracy": 0.672,
+      "macro_f1": 0.6506,
+      "f1_per_label": {
+        "neutral": 0.4826,
+        "positive": 0.7405,
+        "negative": 0.7288
+      },
+      "confusion_matrix": [
+        [
+          180,
+          92,
+          68
+        ],
+        [
+          105,
+          431,
+          65
+        ],
+        [
+          121,
+          40,
+          395
+        ]
+      ]
+    }
+  },
+  "all epochs": [
+    {
+      "model": "banglabert",
+      "learning_rate": 2e-05,
+      "epoch": 1,
+      "train_loss": 0.8427,
+      "accuracy": 0.7054,
+      "macro_f1": 0.6157,
+      "seconds": 58
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 2e-05,
+      "epoch": 2,
+      "train_loss": 0.6093,
+      "accuracy": 0.7141,
+      "macro_f1": 0.6556,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 2e-05,
+      "epoch": 3,
+      "train_loss": 0.4289,
+      "accuracy": 0.7335,
+      "macro_f1": 0.6992,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 2e-05,
+      "epoch": 4,
+      "train_loss": 0.2878,
+      "accuracy": 0.7134,
+      "macro_f1": 0.6778,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 2e-05,
+      "epoch": 5,
+      "train_loss": 0.2048,
+      "accuracy": 0.7128,
+      "macro_f1": 0.6678,
+      "seconds": 57
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 5e-05,
+      "epoch": 1,
+      "train_loss": 0.8163,
+      "accuracy": 0.7047,
+      "macro_f1": 0.6544,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 5e-05,
+      "epoch": 2,
+      "train_loss": 0.5814,
+      "accuracy": 0.7067,
+      "macro_f1": 0.6516,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 5e-05,
+      "epoch": 3,
+      "train_loss": 0.3353,
+      "accuracy": 0.7047,
+      "macro_f1": 0.6675,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 5e-05,
+      "epoch": 4,
+      "train_loss": 0.1784,
+      "accuracy": 0.7007,
+      "macro_f1": 0.6641,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert",
+      "learning_rate": 5e-05,
+      "epoch": 5,
+      "train_loss": 0.0958,
+      "accuracy": 0.7041,
+      "macro_f1": 0.6593,
+      "seconds": 56
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 5e-05,
+      "epoch": 1,
+      "train_loss": 0.9481,
+      "accuracy": 0.6593,
+      "macro_f1": 0.5842,
+      "seconds": 29
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 5e-05,
+      "epoch": 2,
+      "train_loss": 0.7444,
+      "accuracy": 0.6733,
+      "macro_f1": 0.6331,
+      "seconds": 28
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 5e-05,
+      "epoch": 3,
+      "train_loss": 0.6338,
+      "accuracy": 0.6827,
+      "macro_f1": 0.6427,
+      "seconds": 28
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 5e-05,
+      "epoch": 4,
+      "train_loss": 0.5452,
+      "accuracy": 0.6754,
+      "macro_f1": 0.6319,
+      "seconds": 28
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 5e-05,
+      "epoch": 5,
+      "train_loss": 0.4737,
+      "accuracy": 0.6754,
+      "macro_f1": 0.6393,
+      "seconds": 28
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 0.0001,
+      "epoch": 1,
+      "train_loss": 0.9231,
+      "accuracy": 0.6506,
+      "macro_f1": 0.5988,
+      "seconds": 29
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 0.0001,
+      "epoch": 2,
+      "train_loss": 0.7224,
+      "accuracy": 0.672,
+      "macro_f1": 0.6506,
+      "seconds": 29
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 0.0001,
+      "epoch": 3,
+      "train_loss": 0.5725,
+      "accuracy": 0.688,
+      "macro_f1": 0.6442,
+      "seconds": 29
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 0.0001,
+      "epoch": 4,
+      "train_loss": 0.4333,
+      "accuracy": 0.682,
+      "macro_f1": 0.6403,
+      "seconds": 29
+    },
+    {
+      "model": "banglabert_small",
+      "learning_rate": 0.0001,
+      "epoch": 5,
+      "train_loss": 0.3309,
+      "accuracy": 0.662,
+      "macro_f1": 0.6294,
+      "seconds": 28
+    }
+  ]
+}

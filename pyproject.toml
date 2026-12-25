@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+# E, W, F: basic errors. I: import order. B: likely bugs. UP: modern Python. SIM: simpler code.
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+# B905 asks for zip(strict=...) everywhere, which adds noise where lengths clearly match.
+ignore = ["B905"]

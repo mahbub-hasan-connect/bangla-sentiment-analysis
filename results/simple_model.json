@@ -1,0 +1,231 @@
+{
+  "scored on": "validation set (the test set was not used)",
+  "always guess the most common label": {
+    "accuracy": 0.4015,
+    "macro_f1": 0.191,
+    "f1_per_label": {
+      "neutral": 0.0,
+      "positive": 0.5729,
+      "negative": 0.0
+    },
+    "confusion_matrix": [
+      [
+        0,
+        340,
+        0
+      ],
+      [
+        0,
+        601,
+        0
+      ],
+      [
+        0,
+        556,
+        0
+      ]
+    ]
+  },
+  "best simple model": {
+    "settings": {
+      "features": "words + characters",
+      "alpha": 3,
+      "class_weight": "balanced"
+    },
+    "accuracy": 0.656,
+    "macro_f1": 0.6309,
+    "f1_per_label": {
+      "neutral": 0.4629,
+      "positive": 0.7205,
+      "negative": 0.7093
+    },
+    "confusion_matrix": [
+      [
+        162,
+        77,
+        101
+      ],
+      [
+        106,
+        415,
+        80
+      ],
+      [
+        92,
+        59,
+        405
+      ]
+    ],
+    "macro_f1 on its own training data": 0.8603
+  },
+  "all settings tried": [
+    {
+      "features": "words + characters",
+      "alpha": 3,
+      "class_weight": "balanced",
+      "accuracy": 0.656,
+      "macro_f1": 0.6309
+    },
+    {
+      "features": "characters",
+      "alpha": 1,
+      "class_weight": "balanced",
+      "accuracy": 0.6533,
+      "macro_f1": 0.6307
+    },
+    {
+      "features": "words + characters",
+      "alpha": 1,
+      "class_weight": "balanced",
+      "accuracy": 0.658,
+      "macro_f1": 0.6299
+    },
+    {
+      "features": "words + characters",
+      "alpha": 10,
+      "class_weight": "balanced",
+      "accuracy": 0.6506,
+      "macro_f1": 0.6294
+    },
+    {
+      "features": "characters",
+      "alpha": 3,
+      "class_weight": "balanced",
+      "accuracy": 0.644,
+      "macro_f1": 0.626
+    },
+    {
+      "features": "words + characters",
+      "alpha": 0.3,
+      "class_weight": "balanced",
+      "accuracy": 0.656,
+      "macro_f1": 0.6243
+    },
+    {
+      "features": "characters",
+      "alpha": 0.3,
+      "class_weight": "balanced",
+      "accuracy": 0.65,
+      "macro_f1": 0.6237
+    },
+    {
+      "features": "characters",
+      "alpha": 0.3,
+      "class_weight": null,
+      "accuracy": 0.6587,
+      "macro_f1": 0.6185
+    },
+    {
+      "features": "characters",
+      "alpha": 10,
+      "class_weight": "balanced",
+      "accuracy": 0.6306,
+      "macro_f1": 0.615
+    },
+    {
+      "features": "words + characters",
+      "alpha": 0.3,
+      "class_weight": null,
+      "accuracy": 0.6553,
+      "macro_f1": 0.6129
+    },
+    {
+      "features": "words",
+      "alpha": 1,
+      "class_weight": "balanced",
+      "accuracy": 0.648,
+      "macro_f1": 0.6107
+    },
+    {
+      "features": "words",
+      "alpha": 0.3,
+      "class_weight": "balanced",
+      "accuracy": 0.65,
+      "macro_f1": 0.6089
+    },
+    {
+      "features": "characters",
+      "alpha": 1,
+      "class_weight": null,
+      "accuracy": 0.6573,
+      "macro_f1": 0.6075
+    },
+    {
+      "features": "words + characters",
+      "alpha": 1,
+      "class_weight": null,
+      "accuracy": 0.6533,
+      "macro_f1": 0.6016
+    },
+    {
+      "features": "words",
+      "alpha": 3,
+      "class_weight": "balanced",
+      "accuracy": 0.6359,
+      "macro_f1": 0.5994
+    },
+    {
+      "features": "words + characters",
+      "alpha": 3,
+      "class_weight": null,
+      "accuracy": 0.662,
+      "macro_f1": 0.5966
+    },
+    {
+      "features": "words",
+      "alpha": 10,
+      "class_weight": "balanced",
+      "accuracy": 0.6313,
+      "macro_f1": 0.5896
+    },
+    {
+      "features": "words",
+      "alpha": 0.3,
+      "class_weight": null,
+      "accuracy": 0.6453,
+      "macro_f1": 0.5844
+    },
+    {
+      "features": "characters",
+      "alpha": 3,
+      "class_weight": null,
+      "accuracy": 0.654,
+      "macro_f1": 0.5805
+    },
+    {
+      "features": "words",
+      "alpha": 1,
+      "class_weight": null,
+      "accuracy": 0.642,
+      "macro_f1": 0.5618
+    },
+    {
+      "features": "words + characters",
+      "alpha": 10,
+      "class_weight": null,
+      "accuracy": 0.648,
+      "macro_f1": 0.5388
+    },
+    {
+      "features": "characters",
+      "alpha": 10,
+      "class_weight": null,
+      "accuracy": 0.6379,
+      "macro_f1": 0.514
+    },
+    {
+      "features": "words",
+      "alpha": 3,
+      "class_weight": null,
+      "accuracy": 0.6346,
+      "macro_f1": 0.5139
+    },
+    {
+      "features": "words",
+      "alpha": 10,
+      "class_weight": null,
+      "accuracy": 0.6019,
+      "macro_f1": 0.4513
+    }
+  ]
+}

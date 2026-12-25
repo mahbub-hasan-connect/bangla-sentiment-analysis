@@ -1,0 +1,10 @@
+# What the web app needs to run, and nothing more.
+gradio>=6.34,<7
+joblib>=1.4
+numpy>=2.1
+onnxruntime>=1.24
+pandas>=2.2
+scikit-learn>=1.10
+# Version 1 changed how tokenizers are used. This is the version line used in training.
+tokenizers>=0.23,<1
+normalizer @ https://github.com/csebuetnlp/normalizer/archive/d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9.zip

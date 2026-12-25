@@ -1,0 +1,6 @@
+# Everything: the web app, training, notebooks, tests and code style.
+-r requirements-app.txt
+ipykernel>=6.29
+matplotlib>=3.9
+pytest>=8.0
+ruff>=0.14

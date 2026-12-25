@@ -1,0 +1,48 @@
+{
+  "scored on": "validation set (the test set was not used)",
+  "single models": {
+    "simple model": {
+      "accuracy": 0.656,
+      "macro_f1": 0.6309
+    },
+    "banglabert": {
+      "accuracy": 0.7335,
+      "macro_f1": 0.6992
+    },
+    "banglabert_small": {
+      "accuracy": 0.6713,
+      "macro_f1": 0.6501
+    }
+  },
+  "hybrids tried": [
+    {
+      "members": [
+        "banglabert",
+        "simple model"
+      ],
+      "accuracy": 0.7301,
+      "macro_f1": 0.6943,
+      "beats banglabert in this share of re-draws": 0.222
+    },
+    {
+      "members": [
+        "banglabert",
+        "banglabert_small"
+      ],
+      "accuracy": 0.7234,
+      "macro_f1": 0.6854,
+      "beats banglabert in this share of re-draws": 0.015
+    },
+    {
+      "members": [
+        "banglabert",
+        "banglabert_small",
+        "simple model"
+      ],
+      "accuracy": 0.7288,
+      "macro_f1": 0.6926,
+      "beats banglabert in this share of re-draws": 0.2
+    }
+  ],
+  "chosen": null
+}
