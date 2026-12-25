@@ -53,6 +53,11 @@ RESULT_HEADING = Text("Result", "ফলাফল")
 RESULT_DONE = Text("Analysis complete", "বিশ্লেষণ শেষ")
 RESULT_EMPTY = Text("Write a comment and press Analyze.", "কমেন্ট লিখে “বিশ্লেষণ করুন” চাপুন।")
 RESULT_NOT_BANGLA = Text("Please write the comment in Bangla letters.", "কমেন্টটা বাংলা অক্ষরে লিখুন।")
+RESULT_NO_MODEL = Text(
+    "The models could not be loaded. Please try again later.",
+    "মডেল লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।",
+)
+LEFT_OUT = Text("Not available right now: {models}", "এখন পাওয়া যাচ্ছে না: {models}")
 BEST_GUESS = Text("Best guess", "মডেলের আন্দাজ")
 NOT_SURE = Text("Not sure about this one.", "মডেল এটা নিয়ে শিওর না।")
 CONFIDENCE_NOTE = Text(

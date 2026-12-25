@@ -4,9 +4,19 @@ import re
 import numpy as np
 import pytest
 
+import app
 from load_data import LABEL_NAMES
+from webapp import classifiers as classifiers_module
 from webapp import render, texts
-from webapp.classifiers import MODELS_DIR, BanglaBertSmallClassifier, load_classifiers, softmax
+from webapp.classifiers import (
+    MODEL_REPO,
+    MODELS_DIR,
+    BanglaBertSmallClassifier,
+    SimpleClassifier,
+    download_missing,
+    load_classifiers,
+    softmax,
+)
 from webapp.page import MAX_CHARACTERS, analyze, build_page
 from webapp.scores import load_scores
 from webapp.texts import Text, percent
@@ -157,9 +167,84 @@ def test_softmax_adds_up_to_one_and_survives_big_numbers():
     assert probabilities.argmax() == 1
 
 
-def test_app_stops_with_advice_when_there_is_no_model(tmp_path):
-    with pytest.raises(SystemExit, match="No model found"):
-        load_classifiers(tmp_path)
+@pytest.fixture
+def hub(monkeypatch):
+    """Replaces Hugging Face. Files in hub.files can be downloaded, all others are missing."""
+
+    class FakeHub:
+        def download(self, repo, filename, local_dir):
+            self.asked.append((repo, filename))
+            if filename not in self.files:
+                raise FileNotFoundError(filename)
+            local_dir.mkdir(parents=True, exist_ok=True)
+            (local_dir / filename).write_text("downloaded")
+
+    fake = FakeHub()
+    fake.files, fake.asked = set(), []
+    monkeypatch.setattr(classifiers_module, "hf_hub_download", fake.download)
+    return fake
+
+
+def test_only_missing_files_are_downloaded(hub, tmp_path):
+    hub.files = {"tokenizer.json"}
+    folder = tmp_path / "banglabert_small"
+    folder.mkdir()
+    (folder / "model.onnx").write_text("already here")
+
+    download_missing(BanglaBertSmallClassifier.files, tmp_path)
+
+    assert hub.asked == [(MODEL_REPO, "tokenizer.json")]
+    assert (folder / "tokenizer.json").read_text() == "downloaded"
+    assert (folder / "model.onnx").read_text() == "already here"
+
+
+def test_app_goes_on_without_any_model(hub, tmp_path, scores):
+    assert load_classifiers(tmp_path) == {}
+
+    build_page({})
+    assert texts.RESULT_NO_MODEL.en in analyze({}, scores, "খাবার ভালো", None)
+
+
+def test_a_missing_or_damaged_model_does_not_stop_the_other_one(hub, tmp_path, monkeypatch):
+    class Working(FakeClassifier):
+        files = ("working.bin",)
+        name = "Working"
+
+        def __init__(self, models_dir):
+            super().__init__(self.name, "simple model", SURE)
+
+    hub.files = {"working.bin", "simple_model.joblib"}  # the downloaded joblib file is not valid
+    kinds = (BanglaBertSmallClassifier, SimpleClassifier, Working)
+    monkeypatch.setattr(classifiers_module, "CLASSIFIER_KINDS", kinds)
+
+    assert list(load_classifiers(tmp_path)) == ["Working"]
+
+
+def test_page_names_the_model_that_is_left_out(classifiers):
+    def page_html(loaded):
+        return json.dumps(build_page(loaded).get_config_file(), ensure_ascii=False)
+
+    only = {"BanglaBERT small": classifiers["BanglaBERT small"]}
+
+    assert "Not available right now: Simple model" in page_html(only)
+    assert "Not available right now" not in page_html(classifiers)
+
+
+@pytest.mark.parametrize(
+    ("settings", "address"),
+    [
+        ({}, ("127.0.0.1", 7860)),
+        ({"PORT": "10000"}, ("0.0.0.0", 10000)),
+        ({"PORT": "10000", "HOST": "127.0.0.1"}, ("127.0.0.1", 10000)),
+    ],
+)
+def test_app_is_public_only_on_a_hosting_service(monkeypatch, settings, address):
+    for name in ("HOST", "PORT"):
+        monkeypatch.delenv(name, raising=False)
+    for name, value in settings.items():
+        monkeypatch.setenv(name, value)
+
+    assert app.server_address() == address
 
 
 @pytest.mark.skipif(

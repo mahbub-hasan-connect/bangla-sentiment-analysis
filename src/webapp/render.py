@@ -69,6 +69,11 @@ def message(text: Text) -> str:
 </section>"""
 
 
+def left_out(names: list[str]) -> str:
+    """The line under the model choice when some models could not be loaded."""
+    return f'<p class="left-out">{texts.LEFT_OUT.fill(models=", ".join(names)).html()}</p>'
+
+
 def result(predictions: dict[str, dict[str, float]], chosen: str, scores: TestScores) -> str:
     """The chosen model's answer with how far to trust it, then what the others say."""
     probabilities = predictions[chosen]

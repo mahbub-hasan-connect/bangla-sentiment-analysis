@@ -1,6 +1,6 @@
 # Handoff: Bangla sentiment classifier
 
-Last updated: 24 December 2026. Deadline: 10 January 2027 (apply to Aultrus by 12 January, closes 15 January).
+Last updated: 25 December 2026. Deadline: 10 January 2027 (apply to Aultrus by 12 January, closes 15 January).
 
 ## Where things stand
 - Phase 1 (set up and explore): built. The notebook run has not been confirmed.
@@ -8,7 +8,7 @@ Last updated: 24 December 2026. Deadline: 10 January 2027 (apply to Aultrus by 1
 - Phase 3 (simple model): confirmed on Faysal's PC on 24 December, with the same scores as below.
 - Phase 4 (BanglaBERT): done. Faysal trained both models on Kaggle on 24 December. The scores are below.
 - Phase 5: Faysal ran the final test once on 24 December. The scores and the 50 grouped mistakes are below. Faysal has not checked the groups yet.
-- Phase 6 (web app): the app works on Faysal's PC with both models (25 December 2026), and the new 3-column design is built. Faysal has not run the new design yet. It is not online yet. Known weak point: "এই ড্রেস একদম ভালো লাগছে না।" should be negative, but BanglaBERT small says neutral (66%) and the simple model says positive (46%).
+- Phase 6 (web app): the app works on Faysal's PC with both models (25 December 2026), and the new 3-column design is built. Faysal has not run the new design yet. It is not online yet: the first Render deploy crashed at startup, and the fix is under "Hosting". Known weak point: "এই ড্রেস একদম ভালো লাগছে না।" should be negative, but BanglaBERT small says neutral (66%) and the simple model says positive (46%).
 - Phases 7 and 8: not started.
 
 ## Faysal's PC
@@ -142,7 +142,7 @@ BanglaBERT:
 ## Next steps
 1. Faysal chooses: put the app online first, or improve the model on negation first.
 2. If the model is improved, check it on validation and on a new set of negated comments. The test set is not used again.
-3. Push the project to a new GitHub repository, then put the app online (Phase 6 is done when a friend can open the link).
+3. Upload `simple_model.joblib` to the Hugging Face repo, put the startup fix on GitHub and deploy on Render again (Phase 6 is done when a friend can open the link).
 4. Still open: checking the 50 mistake groups, and the interview questions.
 
 ## Phase 6 design
@@ -155,7 +155,7 @@ BanglaBERT:
 - Hugging Face now asks for a paid plan for normal Gradio Spaces. Free accounts can only get Gradio Spaces on ZeroGPU, and some users report not being offered that. Render's free plan needs no card but sleeps after 15 idle minutes. Checked on 24 December 2026, so check again.
 - `tokenizers` stays below version 1, because version 1 changed how it is used.
 - The code follows `ruff` rules (`pyproject.toml`). GitHub runs the style check and the tests on every push (`.github/workflows/tests.yml`).
-- `models/` is not uploaded to GitHub. How the hosted app gets the model files is still to be decided.
+- `models/` is not uploaded to GitHub. The app downloads the model files from Hugging Face, see "Hosting".
 
 - After the first run on Faysal's laptop, the page was too big at 100% zoom, so sizes were made smaller. Faysal's browser area is about 1277 x 557, a full HD laptop with Windows scaling at 150%. Check new layouts at that size. The approved pictures show the older, bigger sizes.
 
@@ -163,6 +163,16 @@ BanglaBERT:
 - Faysal then ran it and found it too big and heavy at 100% zoom. On laptops (window under 760 high) `static/style.css` now uses smaller sizes, so the whole page fits without scrolling, checked from 1264 x 540 up. Colours are softer, and Negative is a muted rose. Phones and tablets still scroll.
 - The comparison chart shows only test accuracy and macro-F1. Its bars start at 0. The confidence for one comment is never shown as an average.
 - On phones the columns stack, and the book is hidden so the result comes sooner.
+
+## Hosting
+- Code: https://github.com/mahbub-hasan-connect/bangla-sentiment-analysis. Host: Render, start command `python app.py`.
+- Models: https://huggingface.co/mahbub-hasan-connect/bangla_sentiment_classifier (public). On 25 December it held `model.onnx` and `tokenizer.json`, not in a folder. `simple_model.joblib` was not there yet.
+- The first deploy (25 December) crashed because `models/` is not on GitHub and the app stopped when it found no model.
+- The fix: the app downloads missing model files at startup (`MODEL_REPO` in `src/webapp/classifiers.py`), leaves out a model that fails, names it on the page, and keeps running even without any model. When `PORT` is set it listens on `0.0.0.0`.
+- Hugging Face's faster transfer (Xet) is switched off in `app.py`, because it hung without an error in a test.
+- Checked: 61 tests pass, the app starts with only the simple model and with no model, and `tokenizer.json` downloads. Not checked: the download of `model.onnx` (the test machine blocks Hugging Face's file storage), memory with both models after this change, and Render itself.
+- The GitHub upload left out `.gitignore` and `.github/`, and included `__pycache__` folders. The fix brings `.gitignore` back.
+- The Hugging Face repo is marked MIT, but BanglaBERT is CC BY-NC-SA 4.0 (non-commercial). The label should be corrected.
 
 ## Notes for later phases
 - Always run the BanglaBERT normalizer after `clean_text` and before tokenizing, also in Phase 5 and in the web app.

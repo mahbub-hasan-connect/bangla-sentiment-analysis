@@ -228,6 +228,7 @@ gradio-app { background: var(--page) var(--waves) center / 100% 100% no-repeat !
   pointer-events: none;
 }
 .gradio-container .field-label { margin-bottom: 6px; font-size: 15px; }
+.gradio-container .left-out { margin: 0; font-size: 13px; }
 
 #model .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 #model label {

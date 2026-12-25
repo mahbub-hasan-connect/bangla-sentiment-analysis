@@ -8,7 +8,7 @@ from functools import partial
 import gradio as gr
 
 from webapp import render, texts
-from webapp.classifiers import Classifier
+from webapp.classifiers import CLASSIFIER_KINDS, Classifier
 from webapp.scores import TestScores, load_scores
 
 MAX_CHARACTERS = 500
@@ -61,6 +61,8 @@ def analyze(
     classifiers: dict[str, Classifier], scores: dict[str, TestScores], comment: str, chosen: str
 ) -> str:
     """Return the HTML of the result column."""
+    if not classifiers:
+        return render.message(texts.RESULT_NO_MODEL)
     comment = (comment or "").strip()[:MAX_CHARACTERS]
     if not comment:
         return render.message(texts.RESULT_EMPTY)
@@ -71,8 +73,13 @@ def analyze(
 
 
 def build_page(classifiers: dict[str, Classifier]) -> gr.Blocks:
-    """Return the page for these models. The first one is chosen at the start."""
+    """Return the page for these models. The first one is chosen at the start.
+
+    Without any model the page still opens and says what is wrong.
+    """
     names = list(classifiers)
+    first = names[0] if names else None
+    left_out = [kind.name for kind in CLASSIFIER_KINDS if kind.name not in classifiers]
     scores = load_scores()
     run = partial(analyze, classifiers, scores)
     html = partial(gr.HTML, apply_default_css=False)
@@ -93,7 +100,9 @@ def build_page(classifiers: dict[str, Classifier]) -> gr.Blocks:
                 )
                 counter = html(elem_id="counter")
                 html(f'<h3 class="field-label">{texts.CHOOSE_MODEL.html()}</h3>')
-                chosen = gr.Radio(names, value=names[0], show_label=False, elem_id="model")
+                chosen = gr.Radio(names, value=first, show_label=False, elem_id="model")
+                if left_out:
+                    html(render.left_out(left_out))
                 # Gradio buttons hold plain text, so there is one button per language.
                 buttons = [
                     gr.Button(text, elem_classes=["analyze", f"lang-{language}"])
@@ -103,14 +112,15 @@ def build_page(classifiers: dict[str, Classifier]) -> gr.Blocks:
                 with gr.Row(elem_id="examples"):
                     examples = [(gr.Button(text), text) for text in texts.EXAMPLES]
                 html(render.BOOK, elem_id="book")
-            result = html(run("", names[0]), elem_id="result")
-            html(
-                render.comparison(
-                    {name: scores[model.results_key] for name, model in classifiers.items()},
-                    scores[FULL_MODEL_KEY],
-                ),
-                elem_id="comparison",
-            )
+            result = html(run("", first), elem_id="result")
+            if classifiers:
+                html(
+                    render.comparison(
+                        {name: scores[model.results_key] for name, model in classifiers.items()},
+                        scores[FULL_MODEL_KEY],
+                    ),
+                    elem_id="comparison",
+                )
         html(render.footer())
 
         comment.change(None, comment, counter, js=COUNT_CHARACTERS)

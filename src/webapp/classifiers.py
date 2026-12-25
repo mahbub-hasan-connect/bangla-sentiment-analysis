@@ -2,6 +2,7 @@
 
 Every classifier takes a raw comment and returns the probability of each label.
 Each one prepares the text exactly as it was prepared in training.
+Model files that are not in models/ are downloaded from Hugging Face.
 """
 
 import logging
@@ -11,6 +12,7 @@ from typing import Protocol
 import joblib
 import numpy as np
 import onnxruntime as ort
+from huggingface_hub import hf_hub_download
 from normalizer import normalize
 from tokenizers import Tokenizer
 
@@ -20,6 +22,7 @@ from load_data import LABEL_NAMES
 logger = logging.getLogger(__name__)
 
 MODELS_DIR = Path(__file__).resolve().parents[2] / "models"
+MODEL_REPO = "mahbub-hasan-connect/bangla_sentiment_classifier"  # on Hugging Face
 MAX_TOKENS = 128  # the same limit as in training
 
 
@@ -88,16 +91,34 @@ def softmax(logits: np.ndarray) -> np.ndarray:
     return exponents / exponents.sum()
 
 
+CLASSIFIER_KINDS = (BanglaBertSmallClassifier, SimpleClassifier)  # best first
+
+
+def download_missing(files: tuple[str, ...], models_dir: Path) -> None:
+    """Fetch the files that are not in models_dir yet.
+
+    The Hugging Face repo has no folders, so only the last part of each path is its name there.
+    """
+    for path in (models_dir / name for name in files):
+        if not path.exists():
+            logger.info("Downloading %s from %s", path.name, MODEL_REPO)
+            hf_hub_download(MODEL_REPO, path.name, local_dir=path.parent)
+
+
 def load_classifiers(models_dir: Path = MODELS_DIR) -> dict[str, Classifier]:
-    """Return {name: classifier} for every model whose files are present, best first."""
+    """Return {name: classifier} for every model that could be loaded, best first.
+
+    A model that fails is left out, so one bad file or download never stops the app.
+    """
     classifiers: dict[str, Classifier] = {}
-    for kind in (BanglaBertSmallClassifier, SimpleClassifier):
-        missing = [name for name in kind.files if not (models_dir / name).exists()]
-        if missing:
-            logger.warning("%s is left out. Missing in models: %s", kind.name, ", ".join(missing))
-        else:
+    for kind in CLASSIFIER_KINDS:
+        try:
+            download_missing(kind.files, models_dir)
             classifiers[kind.name] = kind(models_dir)
-    if not classifiers:
-        raise SystemExit(f"No model found in {models_dir}. See 'Web app' in README.md.")
-    logger.info("Models ready: %s", ", ".join(classifiers))
+        except Exception as error:  # network, missing file or damaged file
+            logger.warning("%s is left out. %s: %s", kind.name, type(error).__name__, error)
+    if classifiers:
+        logger.info("Models ready: %s", ", ".join(classifiers))
+    else:
+        logger.error("No model could be loaded. See 'Web app' in README.md.")
     return classifiers

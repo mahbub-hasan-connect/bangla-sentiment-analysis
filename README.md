@@ -128,10 +128,16 @@ In 78% of all its mistakes, neutral is either the true label or the predicted on
 | `src/webapp/page.py` | the layout, and what each button does |
 | `src/webapp/static/` | styles, the switches, icons, the book drawing and the font |
 
-The trained models are not in this repository. The app needs these files, and leaves out a model whose files are missing:
+The trained models are not in this repository. At the start, the app downloads the files that are not in `models/` from the Hugging Face repo named in `MODEL_REPO` (`src/webapp/classifiers.py`):
 
-- `models/simple_model.joblib`, made by `src/train_simple.py`
-- `models/banglabert_small/`, from `banglabert_small_app.zip`, the output of `notebooks/04_export.ipynb`
+| File on Hugging Face | Place on disk | Made by |
+|---|---|---|
+| `model.onnx`, `tokenizer.json` | `models/banglabert_small/` | `notebooks/04_export.ipynb` |
+| `simple_model.joblib` | `models/` | `src/train_simple.py` |
+
+A model that cannot be loaded is left out, and the page and the log say so. The app keeps running even without any model.
+
+To host it on Render, use the build command `pip install -r requirements-app.txt` and the start command `python app.py`. Render sets `PORT`, and the app then listens on `0.0.0.0`.
 
 To start only the app, `requirements-app.txt` is enough. The page font is [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri) (SIL Open Font License, see `src/webapp/static/fonts/OFL.txt`).
 
